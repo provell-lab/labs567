@@ -27,6 +27,14 @@ void title() {
 	cout << "------------------------------------------------------------------------------------" << endl;
 }
 
+void pathinfo() {
+	char path[MAX_PATH];
+	DWORD size = GetFullPathNameA("products.txt", MAX_PATH, path, NULL);
+	if (size > 0 && size < MAX_PATH) {
+		cout << "     Файл базы: " << path << endl;
+	}
+}
+
 int menu() {
 	int k = 0;
 	system("cls");
@@ -41,6 +49,7 @@ int menu() {
 	cout << "     Сортировка по количеству   ...... 6" << endl;
 	cout << "     Просроченные изделия       ...... 7" << endl;
 	cout << "     .................................." << endl;
+	pathinfo();
 	cout << "     Введите номер функции  ";
 	cin >> k;
 
@@ -386,6 +395,7 @@ int main() {
 		k = menu();
 		title();
 
+		int oldn = n;
 		switch (k) {
 		case 1:
 			arr = add(arr, &n);
@@ -421,6 +431,15 @@ int main() {
 			break;
 		}
 
+		if (n > oldn || k == 6) {
+			if (save(arr, n) == 1) {
+				cout << "База сохранена" << endl;
+			}
+			else {
+				cout << "Ошибка записи. Изменения остались только в памяти." << endl;
+			}
+			pathinfo();
+		}
 		if (k != 5) {
 			back();
 		}
